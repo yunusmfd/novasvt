@@ -1,0 +1,46 @@
+{
+  "_comment": "تجارب المختبر الافتراضي. كل تجربة لها نوع: video (فيديو) | animation (رسم متحرك) | interactive (صفحة تفاعلية مضمّنة). ترتبط اختيارياً بمستوى/وحدة.",
+
+  "experimentTypes": [
+    { "id": "video",       "icon": "video", "name": { "ar": "فيديو",        "fr": "Vidéo" } },
+    { "id": "animation",   "icon": "spark", "name": { "ar": "رسم متحرك",    "fr": "Animation" } },
+    { "id": "interactive", "icon": "flask", "name": { "ar": "صفحة تفاعلية", "fr": "Page interactive" } }
+  ],
+
+  "experiments": [
+    {
+      "id": "osmose-cellule",
+      "type": "animation",
+      "level": "tcs",
+      "unit": "tcs-u1",
+      "color": "green",
+      "title": {
+        "ar": "ظاهرة التناضح في الخلية",
+        "fr": "Le phénomène d'osmose dans la cellule"
+      },
+      "description": {
+        "ar": "رسم متحرك يوضّح انتقال الماء عبر الغشاء الخلوي حسب تركيز الوسط.",
+        "fr": "Animation illustrant le passage de l'eau à travers la membrane selon la concentration du milieu."
+      },
+      "embed": { "kind": "iframe", "url": "", "poster": "" },
+      "duration": "03:30"
+    },
+    {
+      "id": "dissection-fleur",
+      "type": "video",
+      "level": "tcs",
+      "unit": "tcs-u2",
+      "color": "green",
+      "title": {
+        "ar": "تشريح زهرة",
+        "fr": "Dissection d'une fleur"
+      },
+      "description": {
+        "ar": "فيديو تجريبي يبيّن مكوّنات الزهرة وأعضاء التكاثر عند النباتات الزهرية.",
+        "fr": "Vidéo expérimentale montrant les composantes de la fleur et les organes reproducteurs."
+      },
+      "embed": { "kind": "video", "url": "", "poster": "" },
+      "duration": "05:10"
+    }
+  ]
+}

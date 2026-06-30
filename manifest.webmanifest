@@ -1,0 +1,95 @@
+{
+  "name": "Nova SVT — محرّر الدروس",
+  "short_name": "Nova SVT",
+  "description": "لوحة إدارة احترافية لمحرّر الدروس والمستويات والاختبارات — يعمل بدون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "scope": "/",
+  "start_url": "./admin/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0C1A13",
+  "categories": ["education", "productivity"],
+  "screenshots": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "محرّر الدروس",
+      "short_name": "درس جديد",
+      "description": "إنشاء درس جديد",
+      "url": "./admin/?tab=lesson",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "إدارة المستويات",
+      "short_name": "مستويات",
+      "description": "إدارة المستويات الدراسية",
+      "url": "./admin/?tab=levels",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "محرّر الاختبار",
+      "short_name": "اختبار",
+      "description": "إضافة أسئلة للاختبار",
+      "url": "./admin/?tab=quiz",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

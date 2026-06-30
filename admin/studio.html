@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C1A13" />
+  <meta name="description" content="استوديو Nova SVT — محرّر الدروس الهرمي" />
+  <title>Nova SVT — استوديو الدروس</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <div class="studio">
+    <!-- ═══ الشريط الجانبي ═══ -->
+    <aside class="studio-side">
+      <div class="side-brand">
+        <span class="side-logo">🔬</span>
+        <div>
+          <h1>Nova SVT</h1>
+          <p>استوديو الدروس</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="side-item active" data-panel="lesson">
+          <span>📝</span> إنشاء درس
+        </button>
+        <button class="side-item" data-panel="guide">
+          <span>📖</span> دليل سريع
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <p class="side-note">يعمل دون إنترنت ✓</p>
+      </div>
+    </aside>
+
+    <!-- ═══ المحتوى ═══ -->
+    <main class="studio-main">
+      <!-- ── لوحة إنشاء الدرس ── -->
+      <section class="panel active" data-panel="lesson">
+        <header class="panel-head">
+          <div>
+            <h2>إنشاء درس جديد</h2>
+            <p>اختر موقع الدرس، اكتب محتواه بالعربية والفرنسية، ثم صدّره.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" id="btnSaveDraft">💾 حفظ مسودة</button>
+            <button class="btn btn-primary" id="btnExport">📤 تصدير الدرس</button>
+          </div>
+        </header>
+
+        <!-- 1) موقع الدرس في البنية -->
+        <div class="card">
+          <h3 class="card-title"><span class="step">1</span> موقع الدرس</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="selStage">السلك</label>
+              <select id="selStage"><option value="">…</option></select>
+            </div>
+            <div class="field">
+              <label for="selLevel">المستوى</label>
+              <select id="selLevel" disabled><option value="">…</option></select>
+            </div>
+            <div class="field">
+              <label for="selUnit">الوحدة</label>
+              <select id="selUnit" disabled><option value="">…</option></select>
+            </div>
+          </div>
+          <div class="unit-preview" id="unitPreview" hidden>
+            <span class="unit-chip" id="unitChip"></span>
+            <span class="unit-path" id="unitPath"></span>
+          </div>
+        </div>
+
+        <!-- 2) بيانات الدرس -->
+        <div class="card">
+          <h3 class="card-title"><span class="step">2</span> بيانات الدرس</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="lessonId">معرّف الدرس (بالإنجليزية)</label>
+              <input type="text" id="lessonId" placeholder="photosynthese" />
+              <small>أحرف صغيرة وشُرَط فقط — يصبح اسم الملف</small>
+            </div>
+            <div class="field">
+              <label for="lessonOrder">الترتيب داخل الوحدة</label>
+              <input type="number" id="lessonOrder" min="1" value="1" />
+            </div>
+            <div class="field">
+              <label for="lessonDuration">المدّة (دقائق)</label>
+              <input type="number" id="lessonDuration" min="1" max="180" value="45" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="titleAr">عنوان الدرس (عربي)</label>
+              <input type="text" id="titleAr" placeholder="التركيب الضوئي" />
+            </div>
+            <div class="field">
+              <label for="titleFr">Titre (français)</label>
+              <input type="text" id="titleFr" placeholder="La photosynthèse" dir="ltr" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="sumAr">وصف مختصر (عربي)</label>
+              <input type="text" id="sumAr" placeholder="جملة تظهر في بطاقة الدرس" />
+            </div>
+            <div class="field">
+              <label for="sumFr">Résumé (français)</label>
+              <input type="text" id="sumFr" placeholder="Phrase affichée sur la carte" dir="ltr" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3) الوسائط -->
+        <div class="card">
+          <h3 class="card-title"><span class="step">3</span> الوسائط <span class="opt">(اختياري)</span></h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="videoUrl">رابط الفيديو (YouTube embed أو ملف)</label>
+              <input type="text" id="videoUrl" placeholder="https://www.youtube.com/embed/…" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="videoLen">مدّة الفيديو</label>
+              <input type="text" id="videoLen" placeholder="08:30" dir="ltr" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="videoTitleAr">عنوان الفيديو (عربي)</label>
+              <input type="text" id="videoTitleAr" placeholder="آلية التركيب الضوئي" />
+            </div>
+            <div class="field">
+              <label for="videoTitleFr">Titre vidéo (français)</label>
+              <input type="text" id="videoTitleFr" placeholder="Mécanisme…" dir="ltr" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="audioUrl">رابط مقطع صوتي (اختياري)</label>
+            <input type="text" id="audioUrl" placeholder="assets/files/…/audio.mp3" dir="ltr" />
+          </div>
+        </div>
+
+        <!-- 4) الملفات المرفقة -->
+        <div class="card">
+          <h3 class="card-title"><span class="step">4</span> ملفات للتحميل <span class="opt">(اختياري)</span></h3>
+          <div id="attachList" class="attach-list"></div>
+          <button class="btn btn-soft" id="btnAddAttach">➕ إضافة ملف</button>
+        </div>
+
+        <!-- 5) المحتوى ثنائي اللغة -->
+        <div class="card">
+          <h3 class="card-title"><span class="step">5</span> محتوى الدرس</h3>
+
+          <div class="lang-switch">
+            <button class="lang-btn active" data-ed="ar">🇲🇦 العربية</button>
+            <button class="lang-btn" data-ed="fr">🇫🇷 Français</button>
+          </div>
+
+          <!-- شريط الأدوات -->
+          <div class="toolbar" id="toolbar">
+            <button class="tb" data-cmd="formatBlock" data-val="h2" title="عنوان رئيسي">H2</button>
+            <button class="tb" data-cmd="formatBlock" data-val="h3" title="عنوان فرعي">H3</button>
+            <span class="tb-sep"></span>
+            <button class="tb" data-cmd="bold" title="عريض"><b>B</b></button>
+            <button class="tb" data-cmd="italic" title="مائل"><i>I</i></button>
+            <button class="tb" data-cmd="underline" title="تسطير"><u>U</u></button>
+            <span class="tb-sep"></span>
+            <button class="tb" data-cmd="insertUnorderedList" title="قائمة نقطية">• ☰</button>
+            <button class="tb" data-cmd="insertOrderedList" title="قائمة مرقّمة">1. ☰</button>
+            <button class="tb" data-cmd="formatBlock" data-val="blockquote" title="اقتباس">❝</button>
+            <span class="tb-sep"></span>
+            <button class="tb" data-box="info" title="إطار معلومة">ℹ️ معلومة</button>
+            <button class="tb" data-box="warning" title="إطار تنبيه">⚠️ تنبيه</button>
+            <button class="tb" data-box="success" title="إطار مهم">✅ مهم</button>
+            <span class="tb-sep"></span>
+            <button class="tb" data-cmd="createLink" title="رابط">🔗</button>
+            <button class="tb" data-img="1" title="صورة">🖼️</button>
+            <button class="tb" data-cmd="removeFormat" title="إزالة التنسيق">✖</button>
+          </div>
+
+          <!-- المحرّران -->
+          <div class="editor-host">
+            <div class="rich-ed active" id="edAr" contenteditable="true" dir="rtl"
+                 data-ph="اكتب محتوى الدرس بالعربية هنا…"></div>
+            <div class="rich-ed" id="edFr" contenteditable="true" dir="ltr"
+                 data-ph="Écrivez le contenu du cours en français…"></div>
+          </div>
+        </div>
+
+        <!-- 6) الاختبار -->
+        <div class="card">
+          <h3 class="card-title"><span class="step">6</span> اختبار نهاية الدرس <span class="opt">(اختياري)</span></h3>
+          <div id="quizList" class="quiz-list"></div>
+          <button class="btn btn-soft" id="btnAddQ">➕ إضافة سؤال</button>
+        </div>
+      </section>
+
+      <!-- ── لوحة الدليل ── -->
+      <section class="panel" data-panel="guide">
+        <header class="panel-head"><div><h2>دليل سريع</h2><p>كيف تنشر الدرس بعد تصديره.</p></div></header>
+        <div class="card guide-card">
+          <h3>خطوات النشر</h3>
+          <ol class="guide-steps">
+            <li>املأ بيانات الدرس واكتب محتواه بالعربية والفرنسية.</li>
+            <li>اضغط <strong>«تصدير الدرس»</strong> — ستحصل على ٣ ملفات:
+              <ul>
+                <li><code>unit.json</code> — فهرس الوحدة (بياناتها + الاختبار).</li>
+                <li><code>&lt;id&gt;.ar.html</code> — المحتوى العربي.</li>
+                <li><code>&lt;id&gt;.fr.html</code> — المحتوى الفرنسي.</li>
+              </ul>
+            </li>
+            <li>ضع الملفات في مجلّد الوحدة داخل مشروعك:
+              <br><code class="path">data/units/&lt;معرّف-الوحدة&gt;/</code>
+            </li>
+            <li>إن كانت الوحدة تحوي دروساً سابقة، <strong>ادمج</strong> الدرس الجديد في
+              مصفوفة <code>lessons</code> داخل <code>unit.json</code> الموجود بدل استبداله.</li>
+            <li>ارفع المشروع على GitHub/Netlify — يظهر الدرس فوراً.</li>
+          </ol>
+          <div class="guide-tip">
+            💡 الاستوديو يتذكّر آخر درس تلقائياً (حتى لو أغلقت الصفحة). استعمل
+            «حفظ مسودة» قبل إغلاق المتصفّح للاطمئنان.
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ المعاينة الحيّة ═══ -->
+      <aside class="studio-preview">
+        <div class="preview-bar">
+          <span>👁️ معاينة</span>
+          <div class="prev-lang">
+            <button class="pl-btn active" data-prev="ar">ع</button>
+            <button class="pl-btn" data-prev="fr">fr</button>
+          </div>
+        </div>
+        <div class="preview-scroll" id="previewScroll">
+          <div class="prev-empty">ابدأ الكتابة لرؤية المعاينة…</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- نافذة التصدير -->
+  <div class="modal" id="exportModal" hidden>
+    <div class="modal-box">
+      <button class="modal-x" id="modalX">&times;</button>
+      <h2>📦 ملفات الدرس جاهزة</h2>
+      <p class="modal-sub" id="modalPath"></p>
+
+      <div class="export-tabs">
+        <button class="ex-tab active" data-ex="unit">unit.json</button>
+        <button class="ex-tab" data-ex="ar">المحتوى العربي</button>
+        <button class="ex-tab" data-ex="fr">المحتوى الفرنسي</button>
+      </div>
+
+      <textarea class="export-area" id="exportArea" readonly spellcheck="false"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnCopy">📋 نسخ</button>
+        <button class="btn btn-soft" id="btnDownloadOne">⬇️ تحميل هذا الملف</button>
+        <button class="btn btn-soft" id="btnDownloadAll">📥 تحميل الكل (ZIP)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مكتبة ZIP خفيفة لتجميع الملفات الثلاثة -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- عامل الخدمة (عمل دون إنترنت) -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("studio-sw.js").catch(() => {});
+    }
+  </script>
+  <script type="module" src="js/studio.js"></script>
+</body>
+</html>

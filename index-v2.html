@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة Nova SVT التعليمية - دروس علوم الحياة والأرض للمستويات الإعدادية والثانوية" />
+  <meta name="theme-color" content="#0C1A13" />
+  <title>Nova SVT — منصة تعليمية متكاملة في العلوم والحياة والأرض</title>
+
+  <!-- خطوط Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-left">
+        <a href="#/" class="logo">
+          <span class="logo-icon">🔬</span>
+          <span class="logo-text">Nova SVT</span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#/courses" class="nav-link">📚 الدروس</a></li>
+        <li><a href="#/lab" class="nav-link">🧪 المختبر</a></li>
+        <li><a href="#/blog" class="nav-link">📰 المدونة</a></li>
+        <li><a href="#/about" class="nav-link">ℹ️ عن المنصة</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggle">🇫🇷 FR</button>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>مرحباً بك في <span class="grad">Nova SVT</span></h1>
+      <p class="hero-subtitle">منصة تعليمية متكاملة لمادة العلوم والحياة والأرض</p>
+      <p class="hero-description">اكتشف دروساً شاملة وتفاعلية لجميع المستويات الإعدادية والثانوية</p>
+      <div class="hero-cta">
+        <a href="#/courses" class="btn btn-primary btn-lg">🚀 ابدأ التعلم الآن</a>
+        <a href="#/about" class="btn btn-secondary btn-lg">📖 اعرف المزيد</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-grid">
+        <div class="visual-card" style="background: linear-gradient(135deg, #3FA873, #2DA89A);">
+          <span>🧬</span>
+          <p>الحياة</p>
+        </div>
+        <div class="visual-card" style="background: linear-gradient(135deg, #4F8FD0, #7C6BD6);">
+          <span>🌍</span>
+          <p>الأرض</p>
+        </div>
+        <div class="visual-card" style="background: linear-gradient(135deg, #DB6483, #C9A84C);">
+          <span>⚗️</span>
+          <p>التجارب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">14</div>
+        <div class="stat-label">وحدة تعليمية</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">80+</div>
+        <div class="stat-label">درس كامل</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">مجاني</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">لغة (عربي/فرنسي)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slacks Section -->
+  <section class="slacks-section">
+    <div class="section-header">
+      <h2>اختر مستواك التعليمي</h2>
+      <p>دروس منظمة حسب المستويات والوحدات</p>
+    </div>
+
+    <div class="slacks-container">
+      <!-- الإعدادي -->
+      <div class="slack-card">
+        <div class="slack-header" style="background: linear-gradient(135deg, #3FA873, #2DA89A);">
+          <h3>🎓 الإعدادي</h3>
+          <p class="slack-desc">ثلاث مستويات تعليمية</p>
+        </div>
+        <div class="slack-levels">
+          <button class="level-btn" onclick="navigateToLevel('1ac')">
+            <span class="level-icon">1️⃣</span>
+            <span class="level-text">الأولى إعدادي</span>
+          </button>
+          <button class="level-btn" onclick="navigateToLevel('2ac')">
+            <span class="level-icon">2️⃣</span>
+            <span class="level-text">الثانية إعدادي</span>
+          </button>
+          <button class="level-btn" onclick="navigateToLevel('3ac')">
+            <span class="level-icon">3️⃣</span>
+            <span class="level-text">الثالثة إعدادي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- الثانوي -->
+      <div class="slack-card">
+        <div class="slack-header" style="background: linear-gradient(135deg, #7C6BD6, #DB6483);">
+          <h3>📘 الثانوي التأهيلي</h3>
+          <p class="slack-desc">ثلاث مستويات متقدمة</p>
+        </div>
+        <div class="slack-levels">
+          <button class="level-btn" onclick="navigateToLevel('tcs')">
+            <span class="level-icon">🧪</span>
+            <span class="level-text">جذع مشترك علمي</span>
+          </button>
+          <button class="level-btn" onclick="navigateToLevel('1bac')">
+            <span class="level-icon">1️⃣</span>
+            <span class="level-text">الأولى باك علوم تجريبية</span>
+          </button>
+          <button class="level-btn" onclick="navigateToLevel('2bac')">
+            <span class="level-icon">2️⃣</span>
+            <span class="level-text">الثانية باك SVT</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="section-header">
+      <h2>مميزات المنصة</h2>
+      <p>كل ما تحتاجه للتعلم الفعّال</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>دروس شاملة</h3>
+        <p>دروس منظمة بعناوين رئيسة وفرعية مع أمثلة وتطبيقات</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📹</div>
+        <h3>فيديوهات تعليمية</h3>
+        <p>شروحات بصرية واضحة لكل المفاهيم الصعبة</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3>تجارب عملية</h3>
+        <p>معمل افتراضي مع تجارب تفاعلية وأنيميشن</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>اختبارات</h3>
+        <p>اختبر معلوماتك مع أسئلة متنوعة وتقييم فوري</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>موارد تحميلية</h3>
+        <p>ملفات PDF و Word و PowerPoint للمراجعة</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📰</div>
+        <h3>مدونة تعليمية</h3>
+        <p>آخر الأخبار والتوجيهات والنصائح التعليمية</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-content">
+      <h2>هل أنت مستعد للبدء؟</h2>
+      <p>انضم لآلاف الطلاب الذين يتعلمون مع Nova SVT</p>
+      <a href="#/courses" class="btn btn-primary btn-xl">🚀 اختر مستواك الآن</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>عن المنصة</h4>
+        <p>Nova SVT منصة تعليمية مجانية تقدم دروساً شاملة في مادة العلوم والحياة والأرض</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>الروابط السريعة</h4>
+        <ul>
+          <li><a href="#/courses">الدروس</a></li>
+          <li><a href="#/lab">المختبر</a></li>
+          <li><a href="#/blog">المدونة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>التواصل</h4>
+        <p>البريد الإلكتروني: contact@novasvt.edu</p>
+        <p>الهاتف: +212 5XX XXX XXX</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 Nova SVT - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function navigateToLevel(levelId) {
+      window.location.hash = `/courses/${levelId}`;
+    }
+
+    // التبديل بين الوضع الليلي
+    document.getElementById('themeToggle').addEventListener('click', function() {
+      document.body.classList.toggle('dark-mode');
+      this.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+
+    // التبديل بين اللغات
+    document.getElementById('langToggle').addEventListener('click', function() {
+      const currentLang = document.documentElement.lang;
+      document.documentElement.lang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.dir = currentLang === 'ar' ? 'ltr' : 'rtl';
+      this.textContent = currentLang === 'ar' ? '🇦🇪 AR' : '🇫🇷 FR';
+    });
+  </script>
+</body>
+</html>

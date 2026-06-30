@@ -1,0 +1,446 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Nova SVT — أنماط الصفحات الهرمية الجديدة (Catalog)
+   ----------------------------------------------------------------------------
+   بوّابة المستويات • وحدات المستوى • صفحة الدرس • المدونة • المختبر.
+   تعتمد متغيّرات التصميم من tokens.css، وتستعمل --unit-color/--exp/--cat
+   كمتغيّرات محلّية تُحقن من JavaScript حسب لون الوحدة/التجربة/التصنيف.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── أيقونة سطرية صغيرة مشتركة ───────────────────────────────────────────── */
+.ic{ width:1em; height:1em; vertical-align:-0.125em; display:inline-block; flex:none; }
+
+/* ── حاوية ضيّقة للمقالات وصفحات القراءة ─────────────────────────────────── */
+.wrap-narrow{ max-width:760px; }
+
+/* ── ترويسة عامة للصفحات (بوّابة/مدونة/مختبر) ────────────────────────────── */
+.portal-head{ text-align:center; max-width:680px; margin:0 auto 44px; }
+.portal-head h1{
+  font-family:var(--font-display);
+  font-size:clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight:800; line-height:1.15; margin-bottom:14px;
+}
+.portal-head p{ color:var(--text-2); font-size:1.05rem; line-height:1.7; }
+
+.empty-note{
+  text-align:center; color:var(--text-3); padding:60px 20px;
+  font-size:1.05rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   1) بوّابة المستويات
+   ════════════════════════════════════════════════════════════════════════ */
+.portal{ padding-block:56px 80px; }
+
+.stage-section{ margin-bottom:48px; }
+.stage-title{
+  font-family:var(--font-display);
+  font-size:1.4rem; font-weight:700; margin-bottom:20px;
+  padding-bottom:12px; border-bottom:2px solid var(--line);
+  display:flex; align-items:center; gap:10px;
+}
+.stage-title::before{
+  content:""; width:6px; height:24px; border-radius:3px;
+  background:var(--sage);
+}
+
+.level-grid{
+  display:grid; gap:18px;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.level-card{
+  display:flex; flex-direction:column; align-items:flex-start; gap:8px;
+  text-align:start; cursor:pointer;
+  background:var(--card, #fff); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:24px;
+  transition:transform .2s, box-shadow .2s, border-color .2s;
+  font-family:inherit; color:var(--text);
+}
+.level-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow); border-color:var(--sage);
+}
+.level-code{
+  font-family:var(--font-mono); font-weight:600; font-size:.8rem;
+  color:#fff; background:var(--sage);
+  padding:4px 12px; border-radius:999px;
+}
+.level-name{ font-weight:700; font-size:1.15rem; line-height:1.4; }
+.level-meta{ color:var(--text-3); font-size:.9rem; }
+.level-go{
+  margin-top:8px; color:var(--sage); font-weight:600; font-size:.9rem;
+  display:inline-flex; align-items:center; gap:6px;
+}
+html[dir="ltr"] .level-go .ic{ transform:scaleX(-1); }
+
+/* ════════════════════════════════════════════════════════════════════════
+   2) صفحة وحدات المستوى
+   ════════════════════════════════════════════════════════════════════════ */
+.units-page{ padding-block:36px 80px; }
+
+.units-head{ text-align:center; margin:24px auto 40px; max-width:720px; }
+.units-code{
+  font-family:var(--font-mono); font-weight:600; font-size:.85rem;
+  color:#fff; background:var(--sage);
+  padding:5px 14px; border-radius:999px; display:inline-block; margin-bottom:14px;
+}
+.units-head h1{
+  font-family:var(--font-display);
+  font-size:clamp(1.7rem, 4vw, 2.4rem); font-weight:800; margin-bottom:8px;
+}
+.units-head p{ color:var(--text-3); }
+
+.units-list{ display:flex; flex-direction:column; gap:24px; }
+
+/* بطاقة وحدة (برأس ملوّن حسب التخصص) */
+.unit-card{
+  background:var(--card, #fff); border:1px solid var(--line);
+  border-radius:var(--r-lg); overflow:hidden;
+  border-top:4px solid var(--unit-color, var(--sage));
+}
+.unit-card-head{
+  padding:22px 24px 18px;
+  background:var(--unit-tint, var(--bg));
+  border-bottom:1px solid var(--line);
+}
+.unit-badge{
+  display:inline-block; font-family:var(--font-mono); font-weight:600;
+  font-size:.78rem; color:#fff; background:var(--unit-color, var(--sage));
+  padding:3px 12px; border-radius:999px; margin-bottom:10px;
+}
+.unit-card-title{ font-size:1.2rem; font-weight:700; line-height:1.4; }
+
+.unit-lessons{ padding:10px; }
+.unit-loading, .unit-empty{
+  color:var(--text-3); padding:18px; text-align:center; font-size:.95rem;
+}
+
+/* صفّ درس */
+.lesson-row{
+  display:flex; align-items:center; gap:14px; width:100%;
+  text-align:start; cursor:pointer; font-family:inherit; color:var(--text);
+  background:transparent; border:none; border-radius:var(--r);
+  padding:14px 16px; transition:background .15s;
+}
+.lesson-row:hover{ background:var(--unit-tint, var(--bg)); }
+.lesson-row + .lesson-row{ border-top:1px solid var(--line); }
+.lesson-row-main{ flex:1; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.lesson-row-title{ font-weight:600; font-size:1.02rem; }
+.lesson-row-sub{
+  color:var(--text-3); font-size:.88rem; line-height:1.5;
+  overflow:hidden; text-overflow:ellipsis; display:-webkit-box;
+  -webkit-line-clamp:1; -webkit-box-orient:vertical;
+}
+.lesson-row-meta{ display:flex; gap:14px; color:var(--text-3); font-size:.82rem; flex:none; }
+.lesson-row-meta span{ display:inline-flex; align-items:center; gap:4px; }
+.lesson-row-go{ color:var(--unit-color, var(--sage)); flex:none; }
+html[dir="ltr"] .lesson-row-go .ic{ transform:scaleX(-1); }
+
+/* ════════════════════════════════════════════════════════════════════════
+   3) صفحة الدرس
+   ════════════════════════════════════════════════════════════════════════ */
+.lesson-page{ padding-block:32px 80px; }
+
+.lesson-hero{
+  background:var(--unit-tint, var(--bg));
+  border:1px solid var(--line);
+  border-inline-start:5px solid var(--unit-color, var(--sage));
+  border-radius:var(--r-lg); padding:32px; margin:18px 0 32px;
+}
+.lesson-hero-unit{
+  font-family:var(--font-mono); font-weight:600; font-size:.8rem;
+  color:var(--unit-color, var(--sage)); letter-spacing:.02em;
+}
+.lesson-hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.6rem, 3.5vw, 2.3rem); font-weight:800;
+  line-height:1.25; margin:10px 0;
+}
+.lesson-hero-sum{ color:var(--text-2); font-size:1.05rem; line-height:1.7; }
+.lesson-hero-meta{ display:flex; flex-wrap:wrap; gap:18px; margin-top:18px; }
+.lmeta{
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--text-3); font-size:.9rem; font-weight:500;
+}
+
+/* كتل الدرس */
+.lesson-block{ margin-bottom:32px; }
+.block-title{
+  font-family:var(--font-display); font-size:1.3rem; font-weight:700;
+  margin-bottom:16px; display:flex; align-items:center; gap:10px;
+  color:var(--unit-color, var(--text));
+}
+
+/* محتوى الدرس الغني المحقون (HTML حر) */
+.lesson-content{
+  font-size:1.06rem; line-height:1.85; color:var(--text);
+}
+.lesson-content > *:first-child{ margin-top:0; }
+.lesson-content h2{
+  font-family:var(--font-display); font-size:1.4rem; font-weight:700;
+  margin:34px 0 14px; padding-bottom:8px;
+  border-bottom:2px solid var(--unit-tint, var(--line));
+  color:var(--unit-color, var(--text));
+}
+.lesson-content h3{
+  font-size:1.18rem; font-weight:700; margin:26px 0 10px;
+}
+.lesson-content p{ margin:0 0 16px; }
+.lesson-content ul, .lesson-content ol{ margin:0 0 16px; padding-inline-start:26px; }
+.lesson-content li{ margin-bottom:8px; }
+.lesson-content .lesson-lead{
+  font-size:1.15rem; color:var(--text-2); line-height:1.8;
+  padding:16px 20px; background:var(--unit-tint, var(--bg));
+  border-radius:var(--r); margin-bottom:24px;
+}
+.lesson-content blockquote{
+  margin:20px 0; padding:14px 20px;
+  border-inline-start:4px solid var(--unit-color, var(--sage));
+  background:var(--unit-tint, var(--bg)); border-radius:0 var(--r) var(--r) 0;
+  font-style:italic; color:var(--text-2);
+}
+.lesson-content img{ max-width:100%; border-radius:var(--r); margin:16px 0; }
+.lesson-content a{ color:var(--unit-color, var(--sage)); text-decoration:underline; }
+.lesson-content code{
+  font-family:var(--font-mono); font-size:.9em;
+  background:var(--unit-tint, var(--bg)); padding:2px 6px; border-radius:5px;
+}
+
+/* صناديق ملاحظات ملوّنة (تُستعمل داخل محتوى الدرس) */
+.note-box{
+  padding:14px 18px; border-radius:var(--r); margin:18px 0;
+  border-inline-start:4px solid; line-height:1.7;
+}
+.note-box.note-info{
+  background:rgba(79,143,208,.10); border-color:#4F8FD0; color:var(--text);
+}
+.note-box.note-warning{
+  background:rgba(201,168,76,.12); border-color:#C9A84C; color:var(--text);
+}
+.note-box.note-success{
+  background:rgba(63,168,115,.10); border-color:#3FA873; color:var(--text);
+}
+.note-box.note-danger{
+  background:rgba(219,100,131,.10); border-color:#DB6483; color:var(--text);
+}
+
+/* وسائط: فيديو/صوت/نائب مكان */
+.video-frame{
+  position:relative; aspect-ratio:16/9; border-radius:var(--r-lg);
+  overflow:hidden; background:#000; border:1px solid var(--line);
+}
+.video-frame iframe, .video-frame video{
+  position:absolute; inset:0; width:100%; height:100%; border:none;
+}
+.media-cap{ color:var(--text-3); font-size:.92rem; margin-bottom:12px; display:flex; gap:12px; align-items:center; }
+.media-len{ display:inline-flex; align-items:center; gap:5px; }
+.media-placeholder{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; aspect-ratio:16/9; border-radius:var(--r-lg);
+  background:var(--unit-tint, var(--bg)); border:2px dashed var(--line);
+  color:var(--text-3);
+}
+.media-placeholder .ic{ width:42px; height:42px; opacity:.5; }
+.media-placeholder.lg{ aspect-ratio:21/9; }
+.media-placeholder.lg .ic{ width:54px; height:54px; }
+
+/* ملفات مرفقة */
+.file-list{ display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }
+.file-item{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 16px; border:1px solid var(--line); border-radius:var(--r);
+  background:var(--card, #fff); transition:border-color .2s, transform .2s;
+  text-decoration:none; color:var(--text);
+}
+.file-item:hover{ border-color:var(--unit-color, var(--sage)); transform:translateY(-2px); }
+.file-ic{
+  width:42px; height:42px; flex:none; border-radius:10px;
+  display:grid; place-items:center;
+  background:var(--unit-tint, var(--bg)); color:var(--unit-color, var(--sage));
+}
+.file-ic .ic{ width:22px; height:22px; }
+.file-main{ flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.file-label{ font-weight:600; font-size:.98rem; }
+.file-ext{ font-family:var(--font-mono); font-size:.72rem; color:var(--text-3); }
+.file-dl{ color:var(--text-3); flex:none; }
+.file-dl .ic{ width:20px; height:20px; }
+
+/* كتلة الاختبار */
+.quiz-block{
+  background:var(--card, #fff); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:28px;
+}
+
+/* تنقّل بين الدروس */
+.lesson-nav{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:40px;
+}
+.lesson-nav-btn{
+  display:flex; align-items:center; gap:12px; cursor:pointer;
+  padding:16px 18px; border:1px solid var(--line); border-radius:var(--r);
+  background:var(--card, #fff); font-family:inherit; color:var(--text);
+  text-align:start; transition:border-color .2s, transform .2s;
+}
+.lesson-nav-btn.next{ text-align:end; justify-content:flex-end; }
+.lesson-nav-btn:hover{ border-color:var(--unit-color, var(--sage)); transform:translateY(-2px); }
+.lesson-nav-btn span{ display:flex; flex-direction:column; gap:2px; min-width:0; font-weight:600; }
+.lesson-nav-btn small{ color:var(--text-3); font-weight:500; font-size:.78rem; }
+.lesson-nav-btn .ic{ flex:none; color:var(--unit-color, var(--sage)); }
+html[dir="ltr"] .lesson-nav-btn:not(.next) .ic{ transform:scaleX(-1); }
+html[dir="ltr"] .lesson-nav-btn.next .ic{ transform:scaleX(-1); }
+
+/* ════════════════════════════════════════════════════════════════════════
+   4) المدونة
+   ════════════════════════════════════════════════════════════════════════ */
+.blog-page{ padding-block:56px 80px; }
+
+.post-grid{
+  display:grid; gap:22px;
+  grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+}
+.post-card{
+  display:flex; flex-direction:column; gap:12px; cursor:pointer;
+  background:var(--card, #fff); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:24px;
+  transition:transform .2s, box-shadow .2s;
+}
+.post-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+.post-card-top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.cat-tag{
+  font-size:.76rem; font-weight:600; color:var(--cat, var(--sage));
+  background:var(--cat-tint, var(--bg)); padding:4px 12px; border-radius:999px;
+}
+.pin-badge{
+  font-size:.74rem; font-weight:600; color:var(--text-3);
+  display:inline-flex; align-items:center; gap:4px;
+}
+.pin-badge .ic{ width:14px; height:14px; }
+.post-card-title{ font-size:1.2rem; font-weight:700; line-height:1.4; }
+.post-card-excerpt{ color:var(--text-2); font-size:.95rem; line-height:1.65; flex:1; }
+.post-card-foot{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:12px; border-top:1px solid var(--line);
+}
+.post-date{ color:var(--text-3); font-size:.82rem; }
+.post-more{
+  color:var(--sage); font-weight:600; font-size:.88rem;
+  display:inline-flex; align-items:center; gap:5px;
+}
+html[dir="ltr"] .post-more .ic{ transform:scaleX(-1); }
+
+/* صفحة المقالة */
+.post-page{ padding-block:32px 80px; }
+.post-hero{ margin:18px 0 28px; }
+.post-hero-top{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.post-hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.7rem, 4vw, 2.5rem); font-weight:800; line-height:1.25;
+}
+.post-body{ font-size:1.08rem; line-height:1.85; color:var(--text); }
+.post-body p{ margin:0 0 18px; }
+.post-body ul, .post-body ol{ margin:0 0 18px; padding-inline-start:26px; }
+.post-body li{ margin-bottom:8px; }
+.post-body h2{ font-family:var(--font-display); font-size:1.4rem; margin:30px 0 14px; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   5) المختبر (معرض التجارب)
+   ════════════════════════════════════════════════════════════════════════ */
+.lab-page{ padding-block:56px 80px; }
+
+.exp-grid{
+  display:grid; gap:22px;
+  grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));
+}
+.exp-card{
+  display:flex; flex-direction:column; cursor:pointer; overflow:hidden;
+  background:var(--card, #fff); border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  transition:transform .2s, box-shadow .2s;
+}
+.exp-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+.exp-card-media{
+  position:relative; aspect-ratio:16/9;
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--exp) 35%, transparent), transparent 60%),
+    var(--exp-tint, var(--bg));
+  display:flex; align-items:center; justify-content:center;
+}
+.exp-type{
+  position:absolute; top:12px; inset-inline-start:12px;
+  font-size:.74rem; font-weight:600; color:#fff;
+  background:var(--exp, var(--sage)); padding:4px 12px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:5px;
+}
+.exp-type .ic{ width:14px; height:14px; }
+.exp-play{
+  width:54px; height:54px; border-radius:50%;
+  background:#fff; color:var(--exp, var(--sage));
+  display:grid; place-items:center; box-shadow:var(--shadow);
+}
+.exp-play .ic{ width:24px; height:24px; }
+.exp-card-body{ padding:20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.exp-title{ font-size:1.12rem; font-weight:700; line-height:1.4; }
+.exp-desc{ color:var(--text-2); font-size:.92rem; line-height:1.6; flex:1; }
+.exp-foot{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:12px; border-top:1px solid var(--line);
+}
+.exp-dur{ color:var(--text-3); font-size:.82rem; display:inline-flex; align-items:center; gap:5px; }
+.exp-open{ color:var(--exp, var(--sage)); font-weight:600; font-size:.88rem; display:inline-flex; align-items:center; gap:5px; }
+html[dir="ltr"] .exp-open .ic{ transform:scaleX(-1); }
+
+/* لوحة عرض التجربة المفتوحة */
+#expPanel{ margin-bottom:32px; }
+.exp-viewer{
+  background:var(--card, #fff); border:1px solid var(--line);
+  border-top:4px solid var(--exp, var(--sage));
+  border-radius:var(--r-lg); padding:24px;
+}
+.exp-viewer-head{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  margin-bottom:8px;
+}
+.exp-viewer-head h2{ font-size:1.3rem; font-weight:700; }
+.exp-close{
+  width:38px; height:38px; flex:none; border-radius:10px; cursor:pointer;
+  border:1px solid var(--line); background:var(--bg); color:var(--text-2);
+  display:grid; place-items:center; transition:background .15s;
+}
+.exp-close:hover{ background:var(--line); }
+.exp-close .ic{ width:20px; height:20px; }
+.exp-viewer-desc{ color:var(--text-2); margin-bottom:18px; line-height:1.7; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   6) وحدات مميّزة على الصفحة الرئيسية
+   ════════════════════════════════════════════════════════════════════════ */
+.home-unit-grid{
+  display:grid; gap:18px;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+}
+.home-unit-card{
+  display:flex; flex-direction:column; gap:12px; text-decoration:none;
+  color:var(--text); background:var(--card, #fff);
+  border:1px solid var(--line);
+  border-top:4px solid var(--unit-color, var(--sage));
+  border-radius:var(--r-lg); padding:24px;
+  transition:transform .2s, box-shadow .2s;
+}
+.home-unit-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+.home-unit-badge{
+  font-family:var(--font-mono); font-weight:600; font-size:.76rem;
+  color:var(--unit-color, var(--sage));
+}
+.home-unit-title{ font-size:1.15rem; font-weight:700; line-height:1.4; flex:1; }
+.home-unit-link{
+  color:var(--unit-color, var(--sage)); font-weight:600; font-size:.9rem;
+  display:inline-flex; align-items:center; gap:5px;
+}
+html[dir="ltr"] .home-unit-link .ic{ transform:scaleX(-1); }
+
+/* ── استجابة الشاشات الصغيرة ─────────────────────────────────────────────── */
+@media (max-width:600px){
+  .lesson-nav{ grid-template-columns:1fr; }
+  .lesson-hero{ padding:24px; }
+  .quiz-block{ padding:20px; }
+  .file-list{ grid-template-columns:1fr; }
+}

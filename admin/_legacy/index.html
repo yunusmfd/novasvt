@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C1A13" />
+  <meta name="description" content="لوحة إدارة احترافية لمحرّر الدروس بصيغة PWA" />
+  <title>Nova SVT — محرّر الدروس</title>
+
+  <!-- Quill Rich Text Editor -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet" />
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+  <!-- خطوط Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nova SVT" />
+
+  <!-- تنسيقات لوحة الإدارة -->
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <!-- ===== رأس الصفحة ===== -->
+    <header class="admin-header">
+      <div class="header-content">
+        <h1>Nova SVT</h1>
+        <p class="subtitle">محرّر الدروس والمستويات</p>
+      </div>
+      <button id="installBtn" class="install-btn" style="display: none">
+        📥 ثبّت التطبيق
+      </button>
+    </header>
+
+    <!-- ===== التبويبات الرئيسية ===== -->
+    <nav class="main-tabs">
+      <button class="main-tab active" data-tab="lesson">
+        📝 الدرس
+      </button>
+      <button class="main-tab" data-tab="levels">
+        📚 المستويات
+      </button>
+      <button class="main-tab" data-tab="quiz">
+        ✏️ الاختبار
+      </button>
+    </nav>
+
+    <!-- ===== المحتوى الرئيسي ===== -->
+    <main class="admin-main">
+      <!-- ── تبويب الدرس ── -->
+      <section class="tab-content active" data-tab="lesson">
+        <div class="editor-panel">
+          <form id="lessonForm">
+            <!-- البيانات الأساسية -->
+            <section class="form-section">
+              <h2>البيانات الأساسية</h2>
+
+              <div class="form-group">
+                <label for="lessonId">معرّف الدرس *</label>
+                <input type="text" id="lessonId" placeholder="photosynthese" required />
+                <small>أحرف لاتينية صغيرة وشرطات</small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lessonLevel">المستوى *</label>
+                  <select id="lessonLevel" required>
+                    <option value="">اختر</option>
+                    <option value="1ac">1ac</option>
+                    <option value="2ac">2ac</option>
+                    <option value="3ac">3ac</option>
+                    <option value="tcs">tcs</option>
+                    <option value="1bac">1bac</option>
+                    <option value="2bac">2bac</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="lessonBranch">الفرع *</label>
+                  <select id="lessonBranch" required>
+                    <option value="">اختر</option>
+                    <option value="bio">bio</option>
+                    <option value="geo">geo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lessonFig">الخطاطة *</label>
+                  <select id="lessonFig" required>
+                    <option value="">اختر</option>
+                    <option value="cell">cell</option>
+                    <option value="dna">dna</option>
+                    <option value="tecto">tecto</option>
+                    <option value="gas">gas</option>
+                    <option value="digest">digest</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="lessonDuration">المدّة (دقائق) *</label>
+                  <input type="number" id="lessonDuration" min="1" max="180" placeholder="45" required />
+                </div>
+              </div>
+            </section>
+
+            <!-- النصوص -->
+            <section class="form-section">
+              <h2>النصوص</h2>
+              <div class="lang-tabs-inner">
+                <button type="button" class="lang-tab-inner active" data-lang="ar">العربية</button>
+                <button type="button" class="lang-tab-inner" data-lang="fr">Français</button>
+              </div>
+
+              <div class="lang-content-inner" data-lang="ar">
+                <div class="form-group">
+                  <label for="unitAr">الوحدة *</label>
+                  <input type="text" id="unitAr" required />
+                </div>
+                <div class="form-group">
+                  <label for="titleAr">العنوان *</label>
+                  <input type="text" id="titleAr" required />
+                </div>
+                <div class="form-group">
+                  <label for="descAr">الوصف *</label>
+                  <textarea id="descAr" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="videoTitleAr">عنوان الفيديو *</label>
+                  <input type="text" id="videoTitleAr" required />
+                </div>
+                <div class="form-group">
+                  <label for="videoLengthAr">طول الفيديو (MM:SS) *</label>
+                  <input type="text" id="videoLengthAr" placeholder="08:30" pattern="\d{1,2}:\d{2}" required />
+                </div>
+              </div>
+
+              <div class="lang-content-inner" data-lang="fr" style="display: none">
+                <div class="form-group">
+                  <label for="unitFr">Unité *</label>
+                  <input type="text" id="unitFr" required />
+                </div>
+                <div class="form-group">
+                  <label for="titleFr">Titre *</label>
+                  <input type="text" id="titleFr" required />
+                </div>
+                <div class="form-group">
+                  <label for="descFr">Description *</label>
+                  <textarea id="descFr" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="videoTitleFr">Titre vidéo *</label>
+                  <input type="text" id="videoTitleFr" required />
+                </div>
+                <div class="form-group">
+                  <label for="videoLengthFr">Durée (MM:SS) *</label>
+                  <input type="text" id="videoLengthFr" placeholder="08:30" pattern="\d{1,2}:\d{2}" required />
+                </div>
+              </div>
+            </section>
+
+            <!-- محتوى الدرس -->
+            <section class="form-section">
+              <h2>المحتوى</h2>
+              <div class="editor-wrapper">
+                <div id="editor"></div>
+              </div>
+            </section>
+
+            <!-- الأزرار -->
+            <section class="form-section form-actions">
+              <button type="button" id="saveLessonDraft" class="btn btn-secondary">
+                💾 حفظ
+              </button>
+              <button type="button" id="exportLessonJSON" class="btn btn-primary">
+                📥 تصدير
+              </button>
+              <button type="button" id="clearLesson" class="btn btn-danger">
+                🗑️ مسح
+              </button>
+            </section>
+          </form>
+        </div>
+
+        <!-- معاينة الدرس -->
+        <aside class="preview-panel">
+          <div class="preview-header">
+            <h3>معاينة</h3>
+          </div>
+          <div class="preview-content" id="previewContent">
+            <div class="preview-placeholder">👈 ابدأ بالكتابة</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ── تبويب المستويات ── -->
+      <section class="tab-content" data-tab="levels">
+        <div class="panel">
+          <h2>إدارة المستويات</h2>
+          <p class="hint">أضف أو عدّل المستويات الدراسية</p>
+
+          <form id="levelForm">
+            <div class="form-group">
+              <label for="levelId">معرّف المستوى (ID) *</label>
+              <input type="text" id="levelId" placeholder="2bac" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="levelStage">المرحلة *</label>
+                <select id="levelStage" required>
+                  <option value="">اختر</option>
+                  <option value="college">college (إعدادي)</option>
+                  <option value="lycee">lycee (ثانوي)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="levelCode">الرمز *</label>
+                <input type="text" id="levelCode" placeholder="2BAC" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="levelNameAr">الاسم (عربي) *</label>
+              <input type="text" id="levelNameAr" placeholder="الثانية باك علوم" required />
+            </div>
+
+            <div class="form-group">
+              <label for="levelNameFr">الاسم (فرنسي) *</label>
+              <input type="text" id="levelNameFr" placeholder="2ème Bac SVT" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="addLevel" class="btn btn-primary">
+                ➕ إضافة
+              </button>
+            </div>
+          </form>
+
+          <div class="levels-list">
+            <h3>المستويات الموجودة</h3>
+            <div id="levelsList" class="items-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── تبويب الاختبار ── -->
+      <section class="tab-content" data-tab="quiz">
+        <div class="panel">
+          <h2>محرّر الاختبار</h2>
+          <p class="hint">أضف أسئلة واختيارات للاختبار</p>
+
+          <form id="quizForm">
+            <div class="form-group">
+              <label for="questionAr">السؤال (عربي) *</label>
+              <input type="text" id="questionAr" placeholder="مثلاً: أين يحدث التركيب الضوئي؟" required />
+            </div>
+
+            <div class="form-group">
+              <label for="questionFr">السؤال (فرنسي) *</label>
+              <input type="text" id="questionFr" placeholder="Ex: Où a lieu la photosynthèse?" required />
+            </div>
+
+            <div class="form-group">
+              <label>الخيارات (4 خيارات) *</label>
+              <div class="options-group">
+                <input type="text" class="option-input" placeholder="الخيار 1 (عربي)" data-option="0-ar" required />
+                <input type="text" class="option-input" placeholder="الخيار 1 (فرنسي)" data-option="0-fr" required />
+                <input type="text" class="option-input" placeholder="الخيار 2 (عربي)" data-option="1-ar" required />
+                <input type="text" class="option-input" placeholder="الخيار 2 (فرنسي)" data-option="1-fr" required />
+                <input type="text" class="option-input" placeholder="الخيار 3 (عربي)" data-option="2-ar" required />
+                <input type="text" class="option-input" placeholder="الخيار 3 (فرنسي)" data-option="2-fr" required />
+                <input type="text" class="option-input" placeholder="الخيار 4 (عربي)" data-option="3-ar" required />
+                <input type="text" class="option-input" placeholder="الخيار 4 (فرنسي)" data-option="3-fr" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="correctOption">الخيار الصحيح *</label>
+              <select id="correctOption" required>
+                <option value="">اختر</option>
+                <option value="0">الخيار الأول</option>
+                <option value="1">الخيار الثاني</option>
+                <option value="2">الخيار الثالث</option>
+                <option value="3">الخيار الرابع</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="explainAr">الشرح (عربي) *</label>
+              <textarea id="explainAr" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="explainFr">الشرح (فرنسي) *</label>
+              <textarea id="explainFr" rows="2" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="addQuestion" class="btn btn-primary">
+                ➕ إضافة سؤال
+              </button>
+            </div>
+          </form>
+
+          <div class="questions-list">
+            <h3>الأسئلة</h3>
+            <div id="questionsList" class="items-list"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="button" id="exportQuiz" class="btn btn-primary">
+              📥 تصدير الاختبار JSON
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal للتصدير -->
+  <div id="exportModal" class="modal" style="display: none">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <h2>تصدير JSON</h2>
+      <textarea id="jsonOutput" class="json-textarea" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="copyJSON">📋 نسخ</button>
+        <button class="btn btn-secondary" id="downloadJSON">⬇️ تحميل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مثبّت PWA لوحة الإدارة -->
+  <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      }
+    });
+
+    // Service Worker لـ admin فقط
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('admin-sw.js').catch(() => {});
+    }
+  </script>
+
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>

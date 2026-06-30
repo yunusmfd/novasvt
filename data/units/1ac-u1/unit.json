@@ -1,0 +1,105 @@
+{
+  "_comment": "فهرس الوحدة — يصف كل درس: بياناته الوصفية، الملفات المرفقة، والاختبار. المحتوى الغني نفسه في ملفات lessons/<id>.<lang>.html منفصلة.",
+
+  "unitId": "1ac-u1",
+  "lessons": [
+    {
+      "id": "milieu-naturel",
+      "order": 1,
+      "duration": 50,
+      "title": {
+        "ar": "مكونات الوسط الطبيعي",
+        "fr": "Les composantes du milieu naturel"
+      },
+      "summary": {
+        "ar": "تعرّف على المكونات الحية وغير الحية للوسط الطبيعي والعلاقات بينها.",
+        "fr": "Découvrez les composantes biotiques et abiotiques du milieu naturel et leurs relations."
+      },
+      "media": {
+        "video": {
+          "url": "",
+          "title": { "ar": "جولة في وسط طبيعي", "fr": "Visite d'un milieu naturel" },
+          "length": "06:40"
+        },
+        "audio": { "url": "", "title": { "ar": "", "fr": "" } }
+      },
+      "attachments": [
+        {
+          "type": "pdf",
+          "url": "assets/files/1ac-u1/milieu-naturel-resume.pdf",
+          "label": { "ar": "ملخص الدرس (PDF)", "fr": "Résumé du cours (PDF)" }
+        },
+        {
+          "type": "ppt",
+          "url": "assets/files/1ac-u1/milieu-naturel-presentation.pptx",
+          "label": { "ar": "عرض تقديمي", "fr": "Présentation" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "ar": "ما المقصود بالمكونات الحية للوسط الطبيعي؟", "fr": "Que désigne-t-on par composantes biotiques du milieu ?" },
+          "options": [
+            { "ar": "الصخور والماء والهواء", "fr": "Roches, eau et air" },
+            { "ar": "الكائنات الحية: نباتات وحيوانات", "fr": "Les êtres vivants : plantes et animaux" },
+            { "ar": "درجة الحرارة والضوء", "fr": "Température et lumière" },
+            { "ar": "التربة فقط", "fr": "Le sol uniquement" }
+          ],
+          "correct": 1,
+          "explain": { "ar": "المكونات الحية هي الكائنات الحية، أما الصخور والماء والهواء فمكونات غير حية.", "fr": "Les composantes biotiques sont les êtres vivants ; roches, eau et air sont abiotiques." }
+        },
+        {
+          "q": { "ar": "أيٌّ مما يلي مكوّن غير حيّ؟", "fr": "Lequel est une composante abiotique ?" },
+          "options": [
+            { "ar": "شجرة", "fr": "Un arbre" },
+            { "ar": "حشرة", "fr": "Un insecte" },
+            { "ar": "الماء", "fr": "L'eau" },
+            { "ar": "فطر", "fr": "Un champignon" }
+          ],
+          "correct": 2,
+          "explain": { "ar": "الماء مكوّن غير حيّ (عامل لاأحيائي) في الوسط الطبيعي.", "fr": "L'eau est une composante abiotique du milieu." }
+        }
+      ]
+    },
+    {
+      "id": "relations-alimentaires",
+      "order": 2,
+      "duration": 55,
+      "title": {
+        "ar": "العلاقات الغذائية بين الكائنات الحية",
+        "fr": "Les relations alimentaires entre les êtres vivants"
+      },
+      "summary": {
+        "ar": "السلاسل والشبكات الغذائية، ومستويات الاستهلاك في الوسط الطبيعي.",
+        "fr": "Chaînes et réseaux alimentaires, et niveaux de consommation dans le milieu."
+      },
+      "media": {
+        "video": {
+          "url": "",
+          "title": { "ar": "السلسلة الغذائية", "fr": "La chaîne alimentaire" },
+          "length": "08:15"
+        },
+        "audio": { "url": "", "title": { "ar": "", "fr": "" } }
+      },
+      "attachments": [
+        {
+          "type": "pdf",
+          "url": "assets/files/1ac-u1/relations-alimentaires-resume.pdf",
+          "label": { "ar": "ملخص الدرس (PDF)", "fr": "Résumé du cours (PDF)" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "ar": "ما الكائن الذي يبدأ به السلسلة الغذائية عادةً؟", "fr": "Par quel organisme commence généralement une chaîne alimentaire ?" },
+          "options": [
+            { "ar": "مستهلك أول", "fr": "Un consommateur primaire" },
+            { "ar": "منتِج (نبات أخضر)", "fr": "Un producteur (plante verte)" },
+            { "ar": "مفترِس", "fr": "Un prédateur" },
+            { "ar": "محلِّل", "fr": "Un décomposeur" }
+          ],
+          "correct": 1,
+          "explain": { "ar": "تبدأ السلسلة الغذائية بمنتِج (نبات أخضر) يصنع مادته العضوية بالتركيب الضوئي.", "fr": "La chaîne commence par un producteur qui fabrique sa matière organique par photosynthèse." }
+        }
+      ]
+    }
+  ]
+}

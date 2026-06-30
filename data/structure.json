@@ -1,0 +1,102 @@
+{
+  "_comment": "البنية الهرمية الكاملة لمنصة Nova SVT. الهرمية: سلك ← مستوى ← وحدة ← (دروس تُحمّل من ملفات منفصلة). كل وحدة لها لون من نظام الطيف يتوافق مع تخصصها.",
+
+  "platform": {
+    "name": "Nova SVT",
+    "description": { "ar": "منصة تعليمية شاملة لمادة علوم الحياة والأرض", "fr": "Plateforme éducative complète pour les SVT" },
+    "version": "2.0"
+  },
+
+  "unitColors": {
+    "_doc": "ألوان الوحدات حسب التخصص (مرتبطة بنظام spectrum في tokens.css)",
+    "green":  { "hex": "#3FA873", "tint": "#E8F5EE", "label": { "ar": "البيئة والنبات", "fr": "Écologie & plantes" } },
+    "teal":   { "hex": "#2DA89A", "tint": "#E3F4F1", "label": { "ar": "الاقتيات والتوالد", "fr": "Nutrition & reproduction" } },
+    "blue":   { "hex": "#4F8FD0", "tint": "#E8F0F9", "label": { "ar": "الوراثة", "fr": "Génétique" } },
+    "violet": { "hex": "#7C6BD6", "tint": "#EDEAF8", "label": { "ar": "التواصل العصبي الهرموني", "fr": "Communication nerveuse" } },
+    "rose":   { "hex": "#DB6483", "tint": "#FBE9EF", "label": { "ar": "المناعة", "fr": "Immunologie" } },
+    "gold":   { "hex": "#C9A84C", "tint": "#F7F1DF", "label": { "ar": "الجيولوجيا", "fr": "Géologie" } }
+  },
+
+  "stages": [
+    {
+      "id": "college",
+      "name": { "ar": "السلك الإعدادي", "fr": "Cycle collégial" },
+      "order": 1,
+      "levels": [
+        {
+          "id": "1ac",
+          "code": "1AC",
+          "name": { "ar": "الأولى إعدادي", "fr": "1ère année collège" },
+          "order": 1,
+          "units": [
+            { "id": "1ac-u1", "number": 1, "color": "green", "name": { "ar": "العلاقات بين الكائنات الحية وتفاعلها مع الوسط", "fr": "Les relations entre les êtres vivants et leur interaction avec le milieu" } },
+            { "id": "1ac-u2", "number": 2, "color": "gold",  "name": { "ar": "الظواهر الجيولوجية الخارجية", "fr": "Les phénomènes géologiques externes" } }
+          ]
+        },
+        {
+          "id": "2ac",
+          "code": "2AC",
+          "name": { "ar": "الثانية إعدادي", "fr": "2ème année collège" },
+          "order": 2,
+          "units": [
+            { "id": "2ac-u3", "number": 3, "color": "gold", "name": { "ar": "الظواهر الجيولوجية الباطنية", "fr": "Les phénomènes géologiques internes" } },
+            { "id": "2ac-u4", "number": 4, "color": "teal", "name": { "ar": "التوالد عند الكائنات الحية والوراثة عند الإنسان", "fr": "La reproduction des êtres vivants et l'hérédité chez l'Homme" } }
+          ]
+        },
+        {
+          "id": "3ac",
+          "code": "3AC",
+          "name": { "ar": "الثالثة إعدادي", "fr": "3ème année collège" },
+          "order": 3,
+          "units": [
+            { "id": "3ac-u5", "number": 5, "color": "teal",   "name": { "ar": "وظائف الاقتيات والتربية الغذائية", "fr": "Les fonctions de nutrition et l'éducation nutritionnelle" } },
+            { "id": "3ac-u6", "number": 6, "color": "violet", "name": { "ar": "وظائف الربط وعلم المناعة", "fr": "Les fonctions de relation et l'immunologie" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lycee",
+      "name": { "ar": "السلك الثانوي التأهيلي", "fr": "Cycle secondaire qualifiant" },
+      "order": 2,
+      "levels": [
+        {
+          "id": "tcs",
+          "code": "TCS",
+          "name": { "ar": "الجذع المشترك العلمي", "fr": "Tronc commun scientifique" },
+          "order": 1,
+          "units": [
+            { "id": "tcs-u1", "number": 1, "color": "green", "name": { "ar": "علم البيئة", "fr": "L'écologie" } },
+            { "id": "tcs-u2", "number": 2, "color": "green", "name": { "ar": "التوالد عند النباتات", "fr": "La reproduction chez les plantes" } }
+          ]
+        },
+        {
+          "id": "1bac",
+          "code": "1BAC",
+          "name": { "ar": "الأولى باكالوريا علوم تجريبية", "fr": "1ère Bac Sciences expérimentales" },
+          "order": 2,
+          "units": [
+            { "id": "1bac-u1", "number": 1, "color": "gold",   "name": { "ar": "الظواهر الجيولوجية الخارجية", "fr": "Les phénomènes géologiques externes" } },
+            { "id": "1bac-u2", "number": 2, "color": "green",  "name": { "ar": "إنتاج المادة العضوية", "fr": "La production de la matière organique" } },
+            { "id": "1bac-u3", "number": 3, "color": "violet", "name": { "ar": "التواصلات العصبية والهرمونية", "fr": "Les communications nerveuse et hormonale" } },
+            { "id": "1bac-u4", "number": 4, "color": "violet", "name": { "ar": "الاندماج العصبي الهرموني", "fr": "L'intégration neuro-hormonale" } }
+          ]
+        },
+        {
+          "id": "2bac",
+          "code": "2BAC",
+          "name": { "ar": "الثانية باكالوريا علوم الحياة والأرض", "fr": "2ème Bac SVT" },
+          "order": 3,
+          "units": [
+            { "id": "2bac-u1", "number": 1, "color": "teal",   "name": { "ar": "استهلاك المادة وتدفق الطاقة", "fr": "La consommation de la matière et le flux d'énergie" } },
+            { "id": "2bac-u2", "number": 2, "color": "blue",   "name": { "ar": "طبيعة الخبر الوراثي والهندسة الوراثية", "fr": "La nature de l'information génétique et le génie génétique" } },
+            { "id": "2bac-u3", "number": 3, "color": "blue",   "name": { "ar": "نقل الخبر الوراثي عبر التوالد الجنسي وعلم الوراثة البشرية", "fr": "La transmission de l'information génétique et la génétique humaine" } },
+            { "id": "2bac-u4", "number": 4, "color": "blue",   "name": { "ar": "علم وراثة الساكنة", "fr": "La génétique des populations" } },
+            { "id": "2bac-u5", "number": 5, "color": "rose",   "name": { "ar": "علم المناعة", "fr": "L'immunologie" } },
+            { "id": "2bac-u6", "number": 6, "color": "gold",   "name": { "ar": "الظواهر المصاحبة لنشوء السلاسل الجبلية وعلاقتها بتكتونية الصفائح", "fr": "Les phénomènes liés à la formation des chaînes de montagnes et la tectonique des plaques" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

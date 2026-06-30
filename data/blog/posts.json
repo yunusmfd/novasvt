@@ -1,0 +1,50 @@
+{
+  "_comment": "مقالات المدونة — أخبار، توجيهات، إعلانات للتلاميذ. كل مقالة لها تصنيف ولون ومحتوى ثنائي اللغة.",
+
+  "categories": [
+    { "id": "news",        "color": "blue",   "name": { "ar": "أخبار",     "fr": "Actualités" } },
+    { "id": "guidance",    "color": "green",  "name": { "ar": "توجيهات",   "fr": "Orientations" } },
+    { "id": "announcement","color": "gold",   "name": { "ar": "إعلانات",   "fr": "Annonces" } }
+  ],
+
+  "posts": [
+    {
+      "id": "rentree-2026",
+      "category": "announcement",
+      "date": "2026-09-05",
+      "pinned": true,
+      "cover": "",
+      "title": {
+        "ar": "انطلاق الموسم الدراسي الجديد",
+        "fr": "Début de la nouvelle année scolaire"
+      },
+      "excerpt": {
+        "ar": "مرحباً بكم في موسم دراسي جديد مليء بالدروس والتجارب الممتعة.",
+        "fr": "Bienvenue dans une nouvelle année scolaire riche en cours et expériences."
+      },
+      "body": {
+        "ar": "<p>نرحّب بجميع التلميذات والتلاميذ في الموسم الدراسي الجديد. ستجدون على المنصة دروساً محيّنة لجميع المستويات، مع اختبارات تفاعلية وتجارب في المختبر الافتراضي.</p><p>ننصحكم بمتابعة الدروس بانتظام وحلّ الاختبارات في نهاية كل درس لتثبيت المكتسبات.</p>",
+        "fr": "<p>Nous souhaitons la bienvenue à toutes et à tous pour la nouvelle année scolaire. Vous trouverez sur la plateforme des cours actualisés pour tous les niveaux, avec des quiz interactifs et des expériences au laboratoire virtuel.</p><p>Nous vous conseillons de suivre les cours régulièrement et de faire les quiz à la fin de chaque leçon.</p>"
+      }
+    },
+    {
+      "id": "conseils-revision",
+      "category": "guidance",
+      "date": "2026-05-20",
+      "pinned": false,
+      "cover": "",
+      "title": {
+        "ar": "نصائح للمراجعة قبل الامتحانات",
+        "fr": "Conseils de révision avant les examens"
+      },
+      "excerpt": {
+        "ar": "خطوات عملية لتنظيم وقتك ومراجعة دروس علوم الحياة والأرض بفعالية.",
+        "fr": "Des étapes pratiques pour organiser ton temps et réviser efficacement les SVT."
+      },
+      "body": {
+        "ar": "<p>المراجعة الفعّالة تبدأ بتنظيم الوقت. خصّص لكل وحدة وقتاً كافياً، وابدأ بالمفاهيم الأساسية قبل التفاصيل.</p><ul><li>راجع الخلاصات في نهاية كل درس.</li><li>أعد حلّ الاختبارات التفاعلية.</li><li>ارسم خطاطات تلخّص العلاقات والمفاهيم.</li></ul>",
+        "fr": "<p>Une révision efficace commence par l'organisation du temps. Consacre à chaque unité un temps suffisant, et commence par les concepts essentiels avant les détails.</p><ul><li>Revois les résumés à la fin de chaque cours.</li><li>Refais les quiz interactifs.</li><li>Dessine des schémas qui résument les relations et concepts.</li></ul>"
+      }
+    }
+  ]
+}

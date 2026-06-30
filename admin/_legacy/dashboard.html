@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C1A13" />
+  <meta name="description" content="لوحة إدارة احترافية مثل WordPress و Blogger" />
+  <title>Nova SVT — لوحة التحكم الاحترافية</title>
+
+  <!-- خطوط Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- تنسيقات -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- ═══ Sidebar (شريط جانبي) ═══ -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <h1 class="sidebar-logo">🔬 Nova SVT</h1>
+        <p class="sidebar-tagline">لوحة التحكم</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="lesson">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">تحرير الدرس</span>
+        </button>
+        <button class="nav-item" data-section="levels">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">المستويات</span>
+        </button>
+        <button class="nav-item" data-section="quiz">
+          <span class="nav-icon">❓</span>
+          <span class="nav-label">الاختبارات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-outline" id="settingsBtn">⚙️ الإعدادات</button>
+      </div>
+    </aside>
+
+    <!-- ═══ Main Content ═══ -->
+    <main class="dashboard-main">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="header-content">
+          <h2 id="sectionTitle">تحرير الدرس</h2>
+          <p id="sectionDesc">أنشئ دروساً احترافية</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="saveDraftBtn">💾 حفظ</button>
+          <button class="btn btn-primary" id="publishBtn">📤 نشر</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="dashboard-content">
+        <!-- ── قسم تحرير الدرس ── -->
+        <section class="section-content active" data-section="lesson">
+          <div class="editor-wrapper">
+            <!-- Sidebar الأدوات (يسار) -->
+            <aside class="editor-sidebar">
+              <div class="sidebar-panel">
+                <h3>البيانات الأساسية</h3>
+                <form id="lessonMetaForm">
+                  <div class="form-group">
+                    <label for="lessonId">معرّف الدرس *</label>
+                    <input type="text" id="lessonId" placeholder="photosynthese" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="lessonLevel">المستوى *</label>
+                    <select id="lessonLevel" required>
+                      <option value="">اختر</option>
+                      <option value="1ac">1ac</option>
+                      <option value="2ac">2ac</option>
+                      <option value="3ac">3ac</option>
+                      <option value="tcs">tcs</option>
+                      <option value="1bac">1bac</option>
+                      <option value="2bac">2bac</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="lessonBranch">الفرع *</label>
+                    <select id="lessonBranch" required>
+                      <option value="">اختر</option>
+                      <option value="bio">bio</option>
+                      <option value="geo">geo</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="lessonDuration">المدّة (دقائق) *</label>
+                    <input type="number" id="lessonDuration" min="1" max="180" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="lessonFig">الخطاطة *</label>
+                    <select id="lessonFig" required>
+                      <option value="">اختر</option>
+                      <option value="cell">cell</option>
+                      <option value="dna">dna</option>
+                      <option value="tecto">tecto</option>
+                      <option value="gas">gas</option>
+                      <option value="digest">digest</option>
+                    </select>
+                  </div>
+                </form>
+              </div>
+            </aside>
+
+            <!-- المحرّر الرئيسي (وسط) -->
+            <div class="editor-main">
+              <!-- التبويبات (عربي/فرنسي) -->
+              <div class="editor-tabs">
+                <button class="tab-btn active" data-lang="ar">العربية 🇸🇦</button>
+                <button class="tab-btn" data-lang="fr">Français 🇫🇷</button>
+              </div>
+
+              <!-- ── التحرير العربي ── -->
+              <div class="lang-editor active" data-lang="ar">
+                <div class="editor-field">
+                  <label for="unitAr">الوحدة</label>
+                  <input type="text" id="unitAr" placeholder="مثال: الوحدة 3: التغذية عند النباتات" class="editor-input" />
+                </div>
+
+                <div class="editor-field">
+                  <label for="titleAr">العنوان الرئيسي</label>
+                  <input type="text" id="titleAr" placeholder="مثال: التركيب الضوئي" class="editor-input editor-title" />
+                </div>
+
+                <div class="editor-field">
+                  <label for="descAr">الوصف المختصر</label>
+                  <textarea id="descAr" placeholder="وصف قصير يظهر في بطاقة الدرس..." rows="2" class="editor-textarea"></textarea>
+                </div>
+
+                <div class="editor-field">
+                  <label for="videoTitleAr">عنوان الفيديو</label>
+                  <input type="text" id="videoTitleAr" placeholder="مثال: آلية التركيب الضوئي" class="editor-input" />
+                </div>
+
+                <div class="editor-field">
+                  <label for="videoLengthAr">مدّة الفيديو (MM:SS)</label>
+                  <input type="text" id="videoLengthAr" placeholder="08:30" pattern="\d{1,2}:\d{2}" class="editor-input" />
+                </div>
+
+                <!-- محرّر النصوص الغني (عربي) -->
+                <div class="editor-field">
+                  <label>محتوى الدرس</label>
+                  <div class="rich-editor-toolbar" data-lang="ar">
+                    <button class="tool-btn" data-tool="h1" title="عنوان كبير">H1</button>
+                    <button class="tool-btn" data-tool="h2" title="عنوان متوسط">H2</button>
+                    <button class="tool-btn" data-tool="h3" title="عنوان صغير">H3</button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn" data-tool="bold" title="عريض"><b>B</b></button>
+                    <button class="tool-btn" data-tool="italic" title="مائل"><i>I</i></button>
+                    <button class="tool-btn" data-tool="underline" title="تسطير"><u>U</u></button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn" data-tool="ul" title="قائمة نقاط">• قائمة</button>
+                    <button class="tool-btn" data-tool="ol" title="قائمة مرقّمة">1. قائمة</button>
+                    <button class="tool-btn" data-tool="blockquote" title="اقتباس">❝ اقتباس</button>
+                    <button class="tool-btn" data-tool="code" title="كود">{ }</button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn" data-tool="highlight" title="إطار ملوّن">🎨 إطار</button>
+                    <button class="tool-btn" data-tool="link" title="رابط">🔗 رابط</button>
+                  </div>
+                  <div id="editorAr" class="rich-editor" dir="rtl" contenteditable="true" data-lang="ar"></div>
+                </div>
+              </div>
+
+              <!-- ── التحرير الفرنسي ── -->
+              <div class="lang-editor" data-lang="fr" style="display: none;">
+                <div class="editor-field">
+                  <label for="unitFr">Unité</label>
+                  <input type="text" id="unitFr" placeholder="Ex: Unité 3 : La nutrition chez les plantes" class="editor-input" />
+                </div>
+
+                <div class="editor-field">
+                  <label for="titleFr">Titre principal</label>
+                  <input type="text" id="titleFr" placeholder="Ex: La photosynthèse" class="editor-input editor-title" />
+                </div>
+
+                <div class="editor-field">
+                  <label for="descFr">Description courte</label>
+                  <textarea id="descFr" placeholder="Description courte pour la carte du cours..." rows="2" class="editor-textarea"></textarea>
+                </div>
+
+                <div class="editor-field">
+                  <label for="videoTitleFr">Titre de la vidéo</label>
+                  <input type="text" id="videoTitleFr" placeholder="Ex: Mécanisme de la photosynthèse" class="editor-input" />
+                </div>
+
+                <div class="editor-field">
+                  <label for="videoLengthFr">Durée de la vidéo (MM:SS)</label>
+                  <input type="text" id="videoLengthFr" placeholder="08:30" pattern="\d{1,2}:\d{2}" class="editor-input" />
+                </div>
+
+                <!-- محرّر النصوص الغني (فرنسي) -->
+                <div class="editor-field">
+                  <label>Contenu du cours</label>
+                  <div class="rich-editor-toolbar" data-lang="fr">
+                    <button class="tool-btn" data-tool="h1" title="Grand titre">H1</button>
+                    <button class="tool-btn" data-tool="h2" title="Titre moyen">H2</button>
+                    <button class="tool-btn" data-tool="h3" title="Petit titre">H3</button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn" data-tool="bold" title="Gras"><b>B</b></button>
+                    <button class="tool-btn" data-tool="italic" title="Italique"><i>I</i></button>
+                    <button class="tool-btn" data-tool="underline" title="Souligné"><u>U</u></button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn" data-tool="ul" title="Liste à puces">• Liste</button>
+                    <button class="tool-btn" data-tool="ol" title="Liste numérotée">1. Liste</button>
+                    <button class="tool-btn" data-tool="blockquote" title="Citation">❝ Citation</button>
+                    <button class="tool-btn" data-tool="code" title="Code">{ }</button>
+                    <div class="toolbar-divider"></div>
+                    <button class="tool-btn" data-tool="highlight" title="Cadre coloré">🎨 Cadre</button>
+                    <button class="tool-btn" data-tool="link" title="Lien">🔗 Lien</button>
+                  </div>
+                  <div id="editorFr" class="rich-editor" dir="ltr" contenteditable="true" data-lang="fr"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- معاينة (يمين) -->
+            <aside class="editor-preview">
+              <div class="preview-header">
+                <h3>معاينة فورية</h3>
+                <span class="preview-lang">العربية</span>
+              </div>
+              <div id="livePreview" class="preview-content">
+                <div class="preview-placeholder">👈 ابدأ بالكتابة</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ── قسم المستويات ── -->
+        <section class="section-content" data-section="levels">
+          <div class="section-card">
+            <h3>إدارة المستويات</h3>
+            <form id="levelForm" class="form-grid">
+              <div class="form-group">
+                <label for="levelId">معرّف المستوى</label>
+                <input type="text" id="levelId" placeholder="2bac" required />
+              </div>
+
+              <div class="form-group">
+                <label for="levelStage">المرحلة</label>
+                <select id="levelStage" required>
+                  <option value="">اختر</option>
+                  <option value="college">إعدادي</option>
+                  <option value="lycee">ثانوي</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="levelCode">الرمز</label>
+                <input type="text" id="levelCode" placeholder="2BAC" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="levelNameAr">الاسم (عربي)</label>
+                <input type="text" id="levelNameAr" placeholder="الثانية باك علوم" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="levelNameFr">الاسم (فرنسي)</label>
+                <input type="text" id="levelNameFr" placeholder="2ème Bac SVT" required />
+              </div>
+
+              <button type="button" class="btn btn-primary full-width" id="addLevelBtn">➕ إضافة مستوى</button>
+            </form>
+
+            <div class="levels-list" id="levelsList"></div>
+          </div>
+        </section>
+
+        <!-- ── قسم الاختبارات ── -->
+        <section class="section-content" data-section="quiz">
+          <div class="section-card">
+            <h3>محرّر الاختبارات</h3>
+            <form id="quizForm" class="form-grid">
+              <div class="form-group full-width">
+                <label for="questionAr">السؤال (عربي)</label>
+                <textarea id="questionAr" placeholder="اكتب السؤال..." rows="2" required></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="questionFr">السؤال (فرنسي)</label>
+                <textarea id="questionFr" placeholder="Écrivez la question..." rows="2" required></textarea>
+              </div>
+
+              <div class="options-section">
+                <h4>الخيارات</h4>
+                <div class="options-grid">
+                  <div class="option-group">
+                    <label>الخيار 1 (عربي)</label>
+                    <input type="text" class="option-input" data-option="0-ar" required />
+                  </div>
+                  <div class="option-group">
+                    <label>Option 1 (Français)</label>
+                    <input type="text" class="option-input" data-option="0-fr" required />
+                  </div>
+                  <div class="option-group">
+                    <label>الخيار 2 (عربي)</label>
+                    <input type="text" class="option-input" data-option="1-ar" required />
+                  </div>
+                  <div class="option-group">
+                    <label>Option 2 (Français)</label>
+                    <input type="text" class="option-input" data-option="1-fr" required />
+                  </div>
+                  <div class="option-group">
+                    <label>الخيار 3 (عربي)</label>
+                    <input type="text" class="option-input" data-option="2-ar" required />
+                  </div>
+                  <div class="option-group">
+                    <label>Option 3 (Français)</label>
+                    <input type="text" class="option-input" data-option="2-fr" required />
+                  </div>
+                  <div class="option-group">
+                    <label>الخيار 4 (عربي)</label>
+                    <input type="text" class="option-input" data-option="3-ar" required />
+                  </div>
+                  <div class="option-group">
+                    <label>Option 4 (Français)</label>
+                    <input type="text" class="option-input" data-option="3-fr" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="correctOption">الإجابة الصحيحة</label>
+                <select id="correctOption" required>
+                  <option value="">اختر</option>
+                  <option value="0">الخيار الأول</option>
+                  <option value="1">الخيار الثاني</option>
+                  <option value="2">الخيار الثالث</option>
+                  <option value="3">الخيار الرابع</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="explainAr">الشرح (عربي)</label>
+                <textarea id="explainAr" placeholder="اشرح الإجابة الصحيحة..." rows="2" required></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="explainFr">Explication (Français)</label>
+                <textarea id="explainFr" placeholder="Expliquez la réponse correcte..." rows="2" required></textarea>
+              </div>
+
+              <button type="button" class="btn btn-primary full-width" id="addQuestionBtn">➕ إضافة سؤال</button>
+            </form>
+
+            <div class="questions-list" id="questionsList"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal للتصدير -->
+  <div id="exportModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>تصدير JSON</h2>
+      <textarea id="jsonOutput" class="json-textarea" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="copyJsonBtn">📋 نسخ</button>
+        <button class="btn btn-secondary" id="downloadJsonBtn">⬇️ تحميل</button>
+        <button class="btn btn-outline" id="closeExportBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Worker (بدون إنترنت) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('admin-sw.js').catch(() => {});
+    }
+  </script>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
